@@ -18,7 +18,9 @@ Le regole sono nel repository e vanno lette, non ricordate:
 3. **Criteri a punteggio fisso** (F pari opportunità, G coproduzione, H certificazione ambientale): si dichiarano, non si stimano. H vale 5 solo con il contratto o la domanda di certificazione allegati; un impegno scritto nei moduli non basta.
 4. **Il minimo che fa cadere.** Il rischio tipico è B (regia + cast, 18 su 25): equivale circa al primo quartile dei finanziati 2025. Se la stima di B è sotto 19, indicalo come rischio principale e spiega che cosa lo alza (lettere d'impegno del cast, note di regia).
 5. **Intensità di aiuto.** Somma tutti gli aiuti pubblici (tax credit, selettivi, regioni): oltre il 50% del costo serve la qualifica di opera difficile (fino all'80%) con la relazione prevista dal bando.
-6. **Lettura dei documenti:** segui la skill `lettura-dossier-bando`.
+6. **Precedenti dello stesso progetto.** Cerca nelle graduatorie DGCA degli anni precedenti il regista e i titoli: un progetto della stessa storia già giudicato (anche con un altro titolo) è l'ancora più forte per il criterio A. Un precedente non ammesso al primo criterio, o un esito reale basso su un bando regionale con gli stessi testi, abbassa la stima della sceneggiatura e della regia.
+7. **Spese istruttorie e polizza.** La ricevuta PagoPA è obbligatoria (5.000 euro per i film di qualità fino a 3,5 milioni di costo, 10.000 oltre; importi delle altre linee nella scheda del catalogo) e deve essere pagata entro la sessione; serve anche la polizza contro i rischi catastrofali dell'impresa.
+8. **Lettura dei documenti:** segui la skill `lettura-dossier-bando`.
 
 ## Che cosa consegnare
 

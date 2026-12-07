@@ -16,6 +16,10 @@ La griglia è in `bandi/dati/lazio-next-generation-2026.json` (fonti: Allegato A
 5. **Requisiti:** una sola domanda per impresa unica; non sono ammissibili spese verso parti correlate, ma un legame tra imprese va affermato solo se un documento lo prova (vedi `lettura-dossier-bando`).
 6. **Coerenza tra moduli:** titolo, date di riprese e di consegna, costi e contributo devono coincidere tra Allegati A, D, E e piano dei costi; le date incoerenti sono errori materiali da correggere, non cause di esclusione.
 
+## Esito reale noto
+
+Primo esito noto della finestra 2026: un lungometraggio di finzione stimato intorno a 70 ha avuto meno di 60 (non idoneo). La Fase A era vicina al massimo territoriale, quindi la Fase B è stata giudicata intorno a metà del massimo. La prassi del catalogo e un caso incorporato in `app/js/core/apprendimento.js` portano questo metro nelle simulazioni. Se di un esito si conosce solo il totale, ricostruisci la Fase A dalla Tabella A (è automatica) e attribuisci il resto alla Fase B; nel programma: Report › «Prova con un punteggio reale» › «Conosci solo il totale?».
+
 ## Che cosa consegnare
 
 Punteggio di fase A calcolato, fase B stimata con forbice, esito rispetto ai minimi e ai 60 punti, contributo ricalcolato con le premialità, cumulo, incoerenze da correggere prima dell'invio.
