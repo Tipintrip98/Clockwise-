@@ -222,3 +222,15 @@ test('copertura del piano: il credito d’imposta conta dove il bando lo prevede
   const [s] = righePiano(dati, [], { creditoImposta: true });
   assert.equal(s.attesa, true); assert.equal(s.rigorosa, false);
 });
+
+test('documento d’identità: si riconosce dalla forma, non dalle parole; le note sulle immagini non nascondono una scansione', async () => {
+  const { riconosciTipo, sembraDocumentoIdentita } = await import('../app/js/core/docs.js');
+  const domanda = `Numero domanda: 1 A: REGIONE Il sottoscritto Cognome Rossi Nome Mario Tipo Documento di riconoscimento Carta di identità n. XX rilasciato da Comune ${'dichiara di essere a conoscenza dei contenuti del bando '.repeat(60)}`;
+  assert.notEqual(riconosciTipo('DomandaNumero[1]-[2].pdf', domanda), 'identita', 'un modulo che cita la carta d’identità non è un documento d’identità');
+  assert.notEqual(riconosciTipo('lettera.pdf', 'Lettera di intenti. In allegato: documento d’identità e curriculum. Firma'), 'identita');
+  assert.equal(riconosciTipo('scansione.jpg', 'REPUBBLICA ITALIANA CARTA D’IDENTITÀ Cognome ROSSI Nome MARIO Luogo e data di nascita ROMA 01.01.1980'), 'identita');
+  assert.equal(riconosciTipo('carta identita legale.pdf', ''), 'identita', 'dal nome del file resta riconosciuto');
+  assert.equal(sembraDocumentoIdentita('[pagina 1]\n[Nota di lettura: su questa pagina ci sono 2 immagini che il testo non mostra.]'), false);
+  const sorgente = (await import('node:fs')).readFileSync(new URL('../app/js/core/docs.js', import.meta.url), 'utf8');
+  assert.match(sorgente, /replace\(\/\\\[Nota di lettura:\[\^\\\]\]\*\\\]\/g, ''\)/, 'le note di lettura non contano come testo utile');
+});

@@ -49,6 +49,18 @@ const REGOLE_CV = [
   ['cv_tecnico', /montat|scenograf|costum|fonico|truccat|parrucch|operator|location|tecnic|crew|troupe/],
 ];
 
+/**
+ * Il testo è quello di un documento d'identità? Solo se è breve e ha la forma di un documento (tipo di documento, nome,
+ * nascita). Un modulo di domanda o una lettera che CITANO la carta d'identità del firmatario non lo sono: prima del 2.0.9
+ * venivano scambiati per documenti d'identità e il loro testo veniva scartato.
+ */
+export function sembraDocumentoIdentita(testo = '') {
+  const t = testo.replace(/\[pagina \d+\]|\[Nota di lettura:[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t || t.length > 1500) return false;
+  return /carta\s*d.?\s*identit|passaporto|passport|patente\s*di\s*guida|identity\s*card|carte\s*d.?identit/i.test(t)
+    && /cognome|surname|\bnome\b|\bname\b/i.test(t) && /nascita|birth|nat[oa]\b|n[ée]\(?e?\)?\s+le/i.test(t);
+}
+
 // Riconoscimento dal nome del file, con l'inizio del testo come secondo indizio.
 export function riconosciTipo(nomeFile, testo = '') {
   const nome = nomeFile.toLowerCase().replace(/\.[a-z0-9]+$/, '');
@@ -66,7 +78,9 @@ export function riconosciTipo(nomeFile, testo = '') {
     for (const [tipo, re] of REGOLE_CV) if (re.test(inizio)) return tipo;
   }
   if (/\b(int\.|est\.)\s|scena\s+\d+|dissolvenza|fade in/.test(inizio)) return 'sceneggiatura';
-  for (const [tipo, re] of REGOLE.slice(3)) if (re.test(inizio)) return tipo;
+  // dal testo, il documento d'identità si riconosce dalla forma, non dalle parole: un modulo che lo cita non lo è
+  if (sembraDocumentoIdentita(testo)) return 'identita';
+  for (const [tipo, re] of REGOLE.slice(3)) if (tipo !== 'identita' && re.test(inizio)) return tipo;
   return 'altro';
 }
 
@@ -231,7 +245,8 @@ export async function estraiTesto(file) {
     await assicura('pdfjsLib');
     const r = await testoPdf(buffer);
     testo = r.testo; pagine = r.pagine;
-    const utile = testo.replace(/\[pagina \d+\]/g, '').replace(/\s/g, '').length;
+    // le note di lettura sulle immagini non sono testo del documento: non devono nascondere una scansione
+    const utile = testo.replace(/\[pagina \d+\]/g, '').replace(/\[Nota di lettura:[^\]]*\]/g, '').replace(/\s/g, '').length;
     if (utile < 40 * pagine) { scansione = true; testo = ''; avvisi.push('PDF senza testo selezionabile (scansione): per leggerlo usa “Leggi la scansione con Claude”, oppure carica la versione esportata da Word o Final Draft.'); }
   } else if (est === 'docx') {
     await assicura('mammoth');
