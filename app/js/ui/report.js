@@ -6,7 +6,7 @@ import { getCategoria, getGriglia, elencoCriteri, verificheAmmissibilita, sugger
 import { controlliFormato, controlliIncrociati } from '../core/invio.js';
 import { pianoMiglioramento, titoloEsito } from '../core/report-dati.js';
 import { taraturaDossier } from '../core/ragionamento.js';
-import { casoDaDossier, descriviCorrezione } from '../core/apprendimento.js';
+import { casoDaDossier, descriviCorrezione, ripartisciTotale } from '../core/apprendimento.js';
 import { salvaCasoReale } from '../core/store.js';
 import { APP } from '../core/versione.js';
 import { scaricaReportPdf } from './pdf.js';
@@ -276,9 +276,12 @@ function confrontoReale(p, bando, ris) {
   p.reale = p.reale || {};
   const tabella = h('div');
   const disegna = () => {
-    const righe = ris.sezioni.map((s) => ({ s, reale: typeof p.reale[s.id] === 'number' ? p.reale[s.id] : null }));
+    // se si conosce solo il totale, la differenza va sulle sezioni di giudizio (core/apprendimento.js, ripartisciTotale)
+    const perSezione = Object.values(p.reale).some((v) => typeof v === 'number');
+    const dalTotale = !perSezione && typeof p.realeTotale === 'number' ? ripartisciTotale(ris, p.realeTotale) : null;
+    const righe = ris.sezioni.map((s) => ({ s, reale: typeof p.reale[s.id] === 'number' ? p.reale[s.id] : dalTotale?.reale[s.id] ?? null, stimato: dalTotale?.reale[s.id] != null }));
     const complete = righe.filter((x) => x.reale != null && x.s.completo);
-    const totReale = righe.every((x) => x.reale != null) ? r1(righe.reduce((a, x) => a + x.reale, 0)) : null;
+    const totReale = dalTotale ? p.realeTotale : righe.every((x) => x.reale != null) ? r1(righe.reduce((a, x) => a + x.reale, 0)) : null;
     const scartoMedio = complete.length ? r1(complete.reduce((a, x) => a + Math.abs(x.s.punti - x.reale), 0) / complete.length) : null;
     const segno = (v) => (v > 0 ? `+${fmt(v)}` : fmt(v));
     metti(svuota(tabella),
@@ -287,7 +290,7 @@ function confrontoReale(p, bando, ris) {
         h('tbody', righe.map(({ s, reale }) => h('tr',
           h('td', h('strong', s.id), ` · ${s.nome}`),
           h('td.r.num', s.completo ? fmt(s.punti) : h('span.muted', `${fmt(s.punti)} parz.`)),
-          h('td.r', { style: { width: '120px' } }, h('input', { id: `reale-${s.id}`, type: 'number', min: '0', max: String(s.massimo), step: '0.1', value: reale ?? '', 'aria-label': `Punteggio reale sezione ${s.id}`,
+          h('td.r', { style: { width: '120px' } }, h('input', { id: `reale-${s.id}`, type: 'number', min: '0', max: String(s.massimo), step: '0.1', value: typeof p.reale[s.id] === 'number' ? p.reale[s.id] : '', placeholder: dalTotale?.reale[s.id] != null ? `≈ ${fmt(dalTotale.reale[s.id])}` : '', 'aria-label': `Punteggio reale sezione ${s.id}`,
             oninput: (e) => { p.reale[s.id] = e.target.value === '' ? null : Number(e.target.value); salvaPresto(); aggiornaEsito(); } })),
           h('td.r.num', { id: `scarto-${s.id}` }, reale != null && s.completo ? segno(r1(s.punti - reale)) : '—'))),
         h('tr', h('td', h('strong', 'Totale')), h('td.r.num', h('strong', fmt(ris.totale))), h('td.r.num', h('strong', totReale == null ? '—' : fmt(totReale))), h('td.r.num', h('strong', totReale != null && ris.completo ? segno(r1(ris.totale - totReale)) : '—')))))),
@@ -297,14 +300,16 @@ function confrontoReale(p, bando, ris) {
         const val = p.valutazione;
         const testo = [
           `CASO REALE DI TARATURA — dossier «${p.dati.titolo || p.nome}», ${getCategoria(bando, p.categoriaId).nome}, finestra ${p.anno}.`,
-          `Punteggi assegnati dalla Commissione: ${righe.filter((x) => x.reale != null).map((x) => `sezione ${x.s.id} ${fmt(x.reale)} su ${fmt(x.s.massimo)}`).join('; ')}${totReale != null ? `; totale ${fmt(totReale)}` : ''}.`,
+          dalTotale
+            ? `Punteggio assegnato dalla Commissione: totale ${fmt(totReale)} su ${fmt(ris.massimo)} (stima di Clockwise ${fmt(ris.totale)}). Le sezioni per sezione non sono note: le sezioni calcolate dai moduli sono considerate esatte e la differenza è attribuita alle sezioni di giudizio (${dalTotale.giudizio.join(', ')}), che la Commissione ha quindi valutato in modo più ${dalTotale.scarto < 0 ? 'severo' : 'generoso'} della simulazione.`
+            : `Punteggi assegnati dalla Commissione: ${righe.filter((x) => x.reale != null).map((x) => `sezione ${x.s.id} ${fmt(x.reale)} su ${fmt(x.s.massimo)}`).join('; ')}${totReale != null ? `; totale ${fmt(totReale)}` : ''}.`,
           `Stima di Clockwise sugli stessi documenti: ${complete.map((x) => `sezione ${x.s.id} ${fmt(x.s.punti)}`).join('; ')}.`,
           `Scarti (stima meno reale): ${complete.map((x) => `${x.s.id} ${segno(r1(x.s.punti - x.reale))}`).join('; ')}. Dove lo scarto è positivo la stima era troppo generosa, dove è negativo troppo severa: tienine conto per dossier di livello simile.`,
           ...Object.entries(val?.giudizi || {}).flatMap(([sid, lista]) => lista.filter((g) => g.sintesi).slice(0, 1).map((g) => `Profilo del dossier, sezione ${sid}: ${g.sintesi}`)),
         ].join('\n');
         await aggiungiConoscenza(bando, { id: `taratura-${p.id}`, nome: `Caso reale — ${p.dati.titolo || p.nome} (${p.anno})`, testo, caratteri: testo.length });
         // oltre al testo per Claude, gli scarti numerici: correggono le prossime stime di questo bando (core/apprendimento.js)
-        const caso = casoDaDossier({ id: p.id, bandoId: bando.id, griglia: getCategoria(bando, p.categoriaId).griglia, categoriaId: p.categoriaId, anno: p.anno, versione: APP.versione, ris, reale: p.reale });
+        const caso = casoDaDossier({ id: p.id, bandoId: bando.id, griglia: getCategoria(bando, p.categoriaId).griglia, categoriaId: p.categoriaId, anno: p.anno, versione: APP.versione, ris, reale: dalTotale ? dalTotale.reale : p.reale });
         if (caso) await salvaCasoReale(caso);
         toast(caso ? 'Caso salvato: le prossime stime di questo bando ne terranno conto' : 'Caso salvato nella conoscenza del bando');
       } }, 'Salva come caso di taratura'), h('span.muted.small', ' Claude lo leggerà nelle prossime valutazioni di questo bando e il programma correggerà le stime con lo scarto osservato.')) : null);
@@ -315,6 +320,11 @@ function confrontoReale(p, bando, ris) {
     h('div.sec-h', h('h3', 'Prova con un punteggio reale')),
     h('div.panel.stack',
       h('p.muted', { style: { maxWidth: '80ch' } }, 'Se questo dossier è già stato presentato, inserisci i punteggi che la Commissione gli ha assegnato per sezione (sono pubblicati nel decreto di graduatoria): vedi subito quanto la stima si avvicina e puoi usare il caso per tarare le valutazioni successive.'),
+      h('div.row', { style: { alignItems: 'center', gap: '8px', flexWrap: 'wrap' } },
+        h('label', { for: 'reale-totale' }, h('strong', 'Conosci solo il totale?')),
+        h('input', { id: 'reale-totale', type: 'number', min: '0', max: String(ris.massimo), step: '0.1', style: { width: '110px' }, value: typeof p.realeTotale === 'number' ? p.realeTotale : '', 'aria-label': 'Punteggio reale totale',
+          oninput: (e) => { p.realeTotale = e.target.value === '' ? null : Number(e.target.value); salvaPresto(); aggiornaEsito(); } }),
+        h('span.muted.small', 'Le sezioni calcolate dai moduli si considerano esatte; la differenza va sulle sezioni di giudizio. Se poi escono i punteggi per sezione, scrivili nella tabella: valgono quelli.')),
       tabella));
 }
 

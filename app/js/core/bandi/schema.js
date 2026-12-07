@@ -106,6 +106,8 @@ export function sanificaBando(g) {
     territorio: testo(b.territorio || b.regione, 60), gentilizio: testo(b.gentilizio, 40), fonte: testo(b.fonte, 500),
     stato: STATI[b.stato] ? b.stato : 'chiuso', tipoValutazione: TIPI_VALUTAZIONE[b.tipoValutazione] ? b.tipoValutazione : 'punteggio',
     ...(b.creditoImpostaComeCopertura === true ? { creditoImpostaComeCopertura: true } : {}),
+    // prassi osservata in esiti reali noti: entra nel metro dei commissari simulati (core/prompts.js, taratura)
+    ...(Array.isArray(b.prassi) && b.prassi.length ? { prassi: elenco(b.prassi, 12).map((x) => ({ testo: testo(x?.testo, 900), sezioni: elenco(x?.sezioni, 20).map((v) => testo(v, 20)).filter(Boolean) })).filter((x) => x.testo) } : {}),
     descrizione: testo(b.descrizione, 1500), paginaUfficiale: urlSicuro(b.paginaUfficiale),
     fontiUrl: elenco(b.fontiUrl, 30).map((f) => ({ titolo: testo(f?.titolo, 300), url: urlSicuro(f?.url), tipo: testo(f?.tipo, 24), consultato: data(f?.consultato) || '' })).filter((f) => f.url),
     storicoEdizioni: elenco(b.storicoEdizioni, 20).map((e) => ({ anno: numero(e?.anno), pubblicato: data(e?.pubblicato), scadenza: data(e?.scadenza), nota: testo(e?.nota, 300) })).filter((e) => e.anno),

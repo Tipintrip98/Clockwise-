@@ -1,7 +1,7 @@
 {
   "id": "lazio-next-generation-2026",
   "fondoId": "lazio-next-generation",
-  "revisione": "2026-11-27",
+  "revisione": "2026-12-07",
   "nome": "Lazio — Lazio Next Generation 2026: opere cinematografiche e audiovisive low budget",
   "nomeBreve": "Lazio · Next Generation 2026 (low budget)",
   "ente": "Regione Lazio — Direzione Affari della Presidenza, Turismo, Cinema, Audiovisivo e Sport, Area Cinema e Audiovisivo",
@@ -673,6 +673,17 @@
       "quota": "Saldo",
       "percentuale": 60,
       "condizione": "Dopo la copia campione, il rendiconto certificato da un revisore legale e la nazionalità definitiva (artt. 20 e 21)."
+    }
+  ],
+  "prassi": [
+    {
+      "testo": "Primo esito noto della finestra 2026: un lungometraggio di finzione che la simulazione collocava intorno a 70 punti ha ricevuto meno di 60 ed è risultato non idoneo. La Fase A, che si calcola dai moduli, era vicina al massimo dell'impatto territoriale: lo scarto è stato tutto nella Fase B, giudicata intorno a metà del massimo (circa 25-30 su 50, sotto il minimo di 30). Metro per la Fase B: un dossier con difetti evidenti di scrittura o di coerenza (testo non riscritto per l'ambientazione dichiarata, note di regia brevi, una sola prevendita televisiva come distribuzione, date e importi diversi tra i moduli) sta intorno al 50% del massimo; oltre il 70% solo un progetto senza difetti rilevanti.",
+      "sezioni": [
+        "FB-A",
+        "FB-B",
+        "FB-C",
+        "FB-D"
+      ]
     }
   ],
   "note": [

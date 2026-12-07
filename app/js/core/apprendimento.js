@@ -21,6 +21,10 @@
 export const SCARTI_REALI = [
   // lungometraggio finanziato: dopo la correzione con le regole restava uno scarto quasi solo nella sezione dei soggetti
   { id: 'incorporato-1', bandoId: 'sicilia-2025-2027', griglia: 'A', versione: '2.0.3', sezioni: { A: 0.004, B: 0.035, D: 0.004 } },
+  // lungometraggio di finzione, finestra 2026: noto solo il totale reale, sotto la soglia di idoneità e 13 punti meno della
+  // stima. Fase A ricostruita dai moduli secondo la Tabella A dell'avviso (circa 32 su 50); la Fase B che ne risulta (circa
+  // 26 su 50) è ripartita tra le sue sezioni in proporzione alla stima
+  { id: 'incorporato-2', bandoId: 'lazio-next-generation-2026', griglia: 'NG', versione: '2.0.7', sezioni: { 'FB-A': -0.215, 'FB-B': -0.221, 'FB-C': -0.288, 'FB-D': -0.188 } },
 ];
 
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -131,6 +135,39 @@ export function casoDaDossier({ id, bandoId, griglia, categoriaId, anno, version
   }
   if (!Object.keys(sezioni).length) return null;
   return { id: `dossier-${id}`, bandoId, griglia: griglia || null, categoriaId, anno: anno || null, versione: versione || null, data: new Date().toISOString().slice(0, 10), sezioni, dettaglio };
+}
+
+/**
+ * Quando del punteggio reale si conosce solo il totale (succede spesso: l'esito arriva per PEC o per telefono prima della
+ * graduatoria per sezioni). Le sezioni calcolate o a tabella si considerano esatte; la differenza tra il totale reale e la
+ * stima si ripartisce tra le sezioni di giudizio (criteri qualitativi), in proporzione ai punti stimati, senza scendere
+ * sotto zero né superare il massimo di una sezione.
+ * @param {object} ris          risultato di componiRisultato()
+ * @param {number} totaleReale  punteggio totale assegnato dalla Commissione
+ * @returns {{ reale: {[sezioneId]: number}, giudizio: string[], scarto: number } | null}
+ */
+export function ripartisciTotale(ris, totaleReale) {
+  if (!ris?.sezioni?.length || !Number.isFinite(totaleReale)) return null;
+  const giudizio = ris.sezioni.filter((s) => s.criteri?.some((c) => c.tipo === 'qualitativo' && c.fonte === 'commissione'));
+  if (!giudizio.length) return null;
+  const fisse = ris.sezioni.filter((s) => !giudizio.includes(s)).reduce((a, s) => a + (s.punti || 0), 0);
+  let resto = totaleReale - fisse;
+  const reale = {};
+  let aperte = [...giudizio];
+  // ripartizione proporzionale con i limiti di sezione: chi tocca 0 o il massimo esce e il resto si ridistribuisce
+  for (let giro = 0; giro < 6 && aperte.length; giro++) {
+    const base = aperte.reduce((a, s) => a + Math.max(s.punti || 0, 0.01), 0);
+    const bloccate = [];
+    for (const s of aperte) {
+      const v = (resto * Math.max(s.punti || 0, 0.01)) / base;
+      if (v < 0) { reale[s.id] = 0; bloccate.push(s); } else if (v > s.massimo) { reale[s.id] = s.massimo; bloccate.push(s); } else reale[s.id] = v;
+    }
+    if (!bloccate.length) break;
+    resto -= bloccate.reduce((a, s) => a + reale[s.id], 0);
+    aperte = aperte.filter((s) => !bloccate.includes(s));
+  }
+  for (const k of Object.keys(reale)) reale[k] = r1(reale[k]);
+  return { reale, giudizio: giudizio.map((s) => s.id), scarto: r1(totaleReale - (ris.totale ?? fisse + giudizio.reduce((a, s) => a + (s.punti || 0), 0))) };
 }
 
 /** Testo breve per il report: da dove viene la correzione di una valutazione. */

@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pesoRegole, scartiAppresi, correzioneValutazione, correggi, casoDaDossier, tuttiICasi, descriviCorrezione, PESO_REGOLA, TETTO_CASI, SCARTI_REALI } from '../app/js/core/apprendimento.js';
+import { pesoRegole, scartiAppresi, correzioneValutazione, correggi, casoDaDossier, tuttiICasi, descriviCorrezione, ripartisciTotale, PESO_REGOLA, TETTO_CASI, SCARTI_REALI } from '../app/js/core/apprendimento.js';
 import { BANDO_SICILIA } from '../app/js/core/bando-sicilia.js';
+import { BANDI_PREDEFINITI } from '../app/js/core/bandi/indice.js';
 import { componiRisultato, getGriglia } from '../app/js/core/scoring.js';
 
 const ancora = (o = {}) => ({ tipo: 'qualitativo', massimo: 10, centro: 8, fiducia: 'media', modo: 'unica', regole: [{ id: 'r', riscontro: 'caso' }], ...o });
@@ -99,7 +100,10 @@ test('casi incorporati: solo frazioni, nessun dato del progetto; un caso dell’
   for (const c of SCARTI_REALI) {
     assert.deepEqual(Object.keys(c).sort(), ['bandoId', 'griglia', 'id', 'sezioni', 'versione']);
     for (const f of Object.values(c.sezioni)) assert.ok(Number.isFinite(f) && Math.abs(f) < 0.3);
-    assert.ok(getGriglia(BANDO_SICILIA, 'film') && c.bandoId === BANDO_SICILIA.id);
+    const bando = [BANDO_SICILIA, ...BANDI_PREDEFINITI].find((b) => b.id === c.bandoId);
+    assert.ok(bando, `bando del caso ${c.id}`);
+    const griglia = bando.griglie?.[c.griglia] || getGriglia(bando, bando.categorie[0].id);
+    for (const sid of Object.keys(c.sezioni)) assert.ok(griglia.sezioni.some((s) => s.id === sid), `sezione ${sid} nella griglia del caso ${c.id}`);
   }
   assert.ok(SCARTI_REALI.length >= 1);
   const sorgente = readFileSync(new URL('../app/js/core/apprendimento.js', import.meta.url), 'utf8');
@@ -109,4 +113,32 @@ test('casi incorporati: solo frazioni, nessun dato del progetto; un caso dell’
   const tutti = tuttiICasi([mio]);
   assert.equal(tutti.filter((c) => c.id === mio.id).length, 1);
   assert.equal(tutti.find((c) => c.id === mio.id).bandoId, 'b');
+});
+
+test('punteggio reale noto solo nel totale: la differenza va sulle sezioni di giudizio, nei limiti di ogni sezione', () => {
+  const sez = (id, punti, massimo, tipo) => ({ id, punti, massimo, completo: true, criteri: [{ id: `${id}.1`, tipo, fonte: 'commissione', punti }] });
+  const ris = { totale: 70, sezioni: [sez('A', 30, 30, 'discreto'), sez('B', 24, 30, 'qualitativo'), sez('C', 16, 40, 'qualitativo')] };
+  const r = ripartisciTotale(ris, 58);
+  assert.deepEqual(r.giudizio, ['B', 'C']);
+  assert.equal(r.scarto, -12);
+  assert.equal(r.reale.A, undefined, 'le sezioni calcolate restano quelle stimate');
+  assert.equal(r.reale.B, 16.8); assert.equal(r.reale.C, 11.2);
+  // in salita: una sezione arriva al massimo e il resto va all'altra
+  const su = ripartisciTotale(ris, 98);
+  assert.equal(su.reale.B, 30); assert.equal(su.reale.C, 38);
+  // il caso salvato impara solo dalle sezioni di giudizio
+  const caso = casoDaDossier({ id: 'x', bandoId: 'b', ris, reale: r.reale });
+  assert.deepEqual(Object.keys(caso.sezioni), ['B', 'C']);
+  assert.equal(ripartisciTotale({ sezioni: [sez('A', 30, 30, 'discreto')] }, 20), null);
+});
+
+test('prassi osservata: entra nel metro dei commissari anche senza graduatoria pubblicata', async () => {
+  const { taratura, DIFETTI_GRAVI } = await import('../app/js/core/prompts.js');
+  const lazio = BANDI_PREDEFINITI.find((b) => b.id === 'lazio-next-generation-2026');
+  const griglia = getGriglia(lazio, 'finzione');
+  const fb = griglia.sezioni.find((s) => s.id === 'FB-A');
+  const fa = griglia.sezioni.find((s) => s.id === 'FA-A');
+  assert.match(taratura(lazio, 'finzione', fb), /PRASSI OSSERVATA[\s\S]*metà del massimo/);
+  assert.equal(taratura(lazio, 'finzione', fa), '', 'la prassi della Fase B non tocca la Fase A');
+  assert.match(DIFETTI_GRAVI, /decide il punteggio/);
 });

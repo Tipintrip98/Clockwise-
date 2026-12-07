@@ -75,15 +75,20 @@ export function testiUfficiali(bando, uso) {
 export function taratura(bando, categoriaId, sezione) {
   const st = statisticheEsiti(bando, categoriaId);
   const d = st?.sezioni?.[sezione.id];
-  if (!d) return '';
+  const prassi = (bando.prassi || []).filter((x) => !x.sezioni?.length || x.sezioni.includes(sezione.id)).map((x) => `- ${x.testo}`).join('\n');
+  // senza una graduatoria pubblicata resta la prassi osservata nei casi reali noti (es. un esito comunicato al produttore)
+  if (!d) return prassi ? `\n\nPRASSI OSSERVATA (ricavata da esiti reali noti di questo bando: è il metro più vicino alla Commissione che hai)\n${prassi}` : '';
   const fin = statisticheFinanziati(bando, categoriaId);
   const f = fin?.sezioni?.[sezione.id];
-  const prassi = (bando.prassi || []).filter((x) => !x.sezioni || x.sezioni.includes(sezione.id)).map((x) => `- ${x.testo}`).join('\n');
   return `\n\nMETRO REALE DELLA COMMISSIONE — finestra ${st.anno} (${st.fonte})
 In questa categoria la Commissione ha valutato ${st.valutati} progetti: ${st.ammissibili} hanno superato tutte le soglie, ${st.finanziati} sono stati finanziati. Totali: primo in graduatoria ${fmt(st.primo)}, ultimo finanziato ${fmt(st.ultimoFinanziato)}.
 Nella sezione ${sezione.id} i punteggi reali di tutti i ${st.valutati} progetti sono andati da ${fmt(d.min)} a ${fmt(d.max)} su ${fmt(sezione.max)}: metà tra ${fmt(d.q1)} e ${fmt(d.q3)}, mediana ${fmt(d.mediana)}.${f ? `\nTra i ${fin.progetti} progetti finanziati nelle finestre ${fin.anni.join(', ')} la sezione ${sezione.id} è andata da ${fmt(f.min)} a ${fmt(f.max)}: metà tra ${fmt(f.q1)} e ${fmt(f.q3)}, mediana ${fmt(f.mediana)}.` : ''}
 Questa distribuzione è la scala da usare per il punteggio atteso: la somma dei tuoi «punteggio» per la sezione deve cadere dove la Commissione collocherebbe questo dossier tra quelli reali. Un dossier nella media dei candidati sta vicino alla mediana; uno paragonabile ai finanziati sta nella loro fascia; ci si avvicina al massimo reale solo reggendo il confronto con i migliori. Sotto il minimo reale si scende solo se i documenti della sezione mancano del tutto o sono palesemente inconsistenti: non per difetti di forma che la Commissione, nei fatti, non ha sanzionato.${prassi ? `\n\nPRASSI OSSERVATA (ricavata da dossier reali di cui si conoscono documenti e punteggi)\n${prassi}` : ''}`;
 }
+
+// Lezione da un caso reale: i commissari simulati citavano un difetto di fondo nelle motivazioni ma tenevano il punteggio
+// oltre il 70%; la Commissione vera ha dato circa metà del massimo.
+export const DIFETTI_GRAVI = 'Un difetto che tocca l’identità stessa dell’opera non si cita soltanto: decide il punteggio. Sono difetti di questo tipo una storia trasposta da un altro territorio senza riscriverla (luoghi, dialetto, santi, riferimenti culturali dell’ambientazione di partenza rimasti nel testo), una versione precedente non aggiornata, un testo che contraddice i moduli di domanda. Con uno di questi difetti i criteri sulla qualità della scrittura, sulla coerenza del progetto e sul legame con il territorio stanno nella fascia bassa, al più il 55% del massimo, qualunque siano gli altri pregi; i luoghi del territorio presenti solo come location di ripresa non sono «elemento centrale» del racconto. In un caso reale la Commissione ha dato circa metà del massimo a un dossier con questo difetto, che la simulazione aveva collocato oltre il 70%.';
 
 const SCALA = 'Per ripartire il punteggio della sezione tra i criteri qualitativi: 90-100% del massimo solo per l’eccellenza rara, che reggerebbe il confronto con i migliori progetti nazionali; 75-89% lavoro solido e professionale; 60-74% discreto, con limiti chiari; sotto il 60% solo per ciò che è debole o non documentato affatto.';
 
@@ -109,6 +114,7 @@ Come lavora la Commissione
 - Valuta il dossier per ciò che dichiarano i moduli di domanda e mostrano gli allegati. Non svolge un'istruttoria legale sui contratti: nella lettura attesa un accordo allegato e sottoscritto viene riconosciuto anche se la forma è migliorabile, e una figura dichiarata nei moduli con un curriculum conta anche senza lettera di intento. Le mancanze documentali vanno nella lettura rigorosa, nelle criticità e nei miglioramenti.
 - I punteggi reali sono compressi in una fascia stretta della scala: usa il metro reale riportato sotto, non la scala teorica da zero al massimo.
 - ${SCALA}
+- ${DIFETTI_GRAVI}
 - Motiva ogni punteggio con riferimenti puntuali ai documenti: titolo del file, scena, pagina o voce.
 
 Opera in valutazione: categoria «${cat.nome}». ${regolaSoglie ? `Per essere ammessi al contributo servono ${regolaSoglie}. Le soglie sono un'informazione di contesto: non avvicinare i punteggi alla soglia per far passare o bocciare il progetto.` : `Il bando non fissa un punteggio minimo: conta la posizione in graduatoria su ${fmt(massimo)} punti.`}
@@ -119,7 +125,7 @@ ${sezione.criteri.filter((c) => c.tipo !== 'fasce' || c.giudizio).map(descriviCr
 
 // Come leggere i documenti, per famiglia di criteri: vale per qualunque bando.
 const GUIDE = {
-  testo: 'Leggi per intero il testo dell’opera prima di assegnare i punteggi. Giudica ciò che è scritto sulla pagina, non le intenzioni dichiarate nelle note di regia.',
+  testo: 'Leggi per intero il testo dell’opera prima di assegnare i punteggi. Giudica ciò che è scritto sulla pagina, non le intenzioni dichiarate nelle note di regia. Controlla che luoghi, nomi, dialetto e riferimenti culturali del testo siano quelli dell’ambientazione dichiarata: i luoghi indicati nel piano di lavorazione ma non nominati nel racconto sono location di ripresa, non beni raccontati.',
   persone: 'Per i criteri sulle persone verifica, figura per figura: è indicata nei moduli di domanda? Che cosa dice il curriculum o il profilo riportato? C’è un contratto, deal memo o lettera di intento sottoscritto? Nella lettura attesa valuta il livello professionale di società, componente artistica e troupe così come emergono da moduli e allegati; nella lettura rigorosa conta solo le figure con un accordo sottoscritto. Ogni accordo o curriculum mancante va tra le criticità, con l’intervento per rimediare.',
   finanza: 'Ricostruisci il piano finanziario fonte per fonte. Lettura attesa: sono coperte le fonti dichiarate nel piano per le quali nel dossier c’è un documento proveniente dalla controparte (contratto, deal memo, lettera di impegno, atto di concessione, referenza bancaria), rapportate al costo di produzione al netto del contributo richiesto; un contratto di distribuzione firmato è riconosciuto come tale. Lettura rigorosa: solo documenti firmati da tutte le parti, con importi determinati e controparte la cui qualifica è provata nel dossier; risorse proprie solo con referenze bancarie, contributi pubblici solo se già concessi. Segnala tra le criticità ogni fonte che regge alla prima lettura ma non alla seconda.',
   ricadute: 'Per i criteri sulle ricadute verifica che i numeri dichiarati (giorni, spesa, professionisti del territorio) siano coerenti tra moduli, piano di lavorazione e budget: la Commissione premia impegni credibili e verificabili a consuntivo.',

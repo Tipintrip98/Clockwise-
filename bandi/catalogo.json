@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "revisione": "2026-11-27",
+ "revisione": "2026-12-07",
  "bandi": [
   {
    "id": "abruzzo-produzione-audiovisiva-2026",
@@ -10963,12 +10963,12 @@
   },
   {
    "id": "lazio-next-generation-2026",
-   "revisione": "2026-11-27",
-   "sha256": "97a1fe9828e59b214fb2812afc6c33f452785a32db55a648178e554024f5c3eb",
+   "revisione": "2026-12-07",
+   "sha256": "be0ae1b4e6b6bab882769dad8b776a67250ae67ee9860bbf5822b57a943b5ca3",
    "bando": {
     "id": "lazio-next-generation-2026",
     "fondoId": "lazio-next-generation",
-    "revisione": "2026-11-27",
+    "revisione": "2026-12-07",
     "nome": "Lazio — Lazio Next Generation 2026: opere cinematografiche e audiovisive low budget",
     "nomeBreve": "Lazio · Next Generation 2026 (low budget)",
     "ente": "Regione Lazio — Direzione Affari della Presidenza, Turismo, Cinema, Audiovisivo e Sport, Area Cinema e Audiovisivo",
@@ -10979,6 +10979,17 @@
     "stato": "chiuso",
     "tipoValutazione": "punteggio",
     "creditoImpostaComeCopertura": true,
+    "prassi": [
+     {
+      "testo": "Primo esito noto della finestra 2026: un lungometraggio di finzione che la simulazione collocava intorno a 70 punti ha ricevuto meno di 60 ed è risultato non idoneo. La Fase A, che si calcola dai moduli, era vicina al massimo dell'impatto territoriale: lo scarto è stato tutto nella Fase B, giudicata intorno a metà del massimo (circa 25-30 su 50, sotto il minimo di 30). Metro per la Fase B: un dossier con difetti evidenti di scrittura o di coerenza (testo non riscritto per l'ambientazione dichiarata, note di regia brevi, una sola prevendita televisiva come distribuzione, date e importi diversi tra i moduli) sta intorno al 50% del massimo; oltre il 70% solo un progetto senza difetti rilevanti.",
+      "sezioni": [
+       "FB-A",
+       "FB-B",
+       "FB-C",
+       "FB-D"
+      ]
+     }
+    ],
     "descrizione": "Contributo a fondo perduto per opere cinematografiche e audiovisive low budget (costo complessivo fino a 2,5 milioni): finzione, documentari, animazione e cortometraggi non ancora completati. Dotazione 3 milioni. Procedura a graduatoria in due fasi: Fase A automatica (max 50, minimo 20 per accedere alla Fase B) e Fase B qualitativa di una Commissione di tre membri (max 50, minimo 30). Idonei con almeno 60 punti su 100. Contributo pari al 20% (finzione) o al 25% (opere prime e seconde, documentari, animazione, corti) dei costi ammissibili territoriali più il 7% forfettario, con premialità fino al 30%.",
     "paginaUfficiale": "https://regione.lazio.it/documenti/91029",
     "fontiUrl": [
