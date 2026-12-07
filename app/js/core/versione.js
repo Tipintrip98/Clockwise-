@@ -2,8 +2,8 @@
 export const APP = {
   nome: 'Clockwise',
   sottotitolo: 'Bandi Cinema',
-  versione: '2.0.7',
-  rilascio: '2026-11-27',
+  versione: '2.0.8',
+  rilascio: '2026-12-07',
   autore: 'Davide Tipaldi',
   ruoloAutore: 'Ideazione, direzione del progetto e sviluppo',
   sito: 'https://www.davidetipaldi.it',
@@ -12,6 +12,12 @@ export const APP = {
 };
 
 export const NOVITA = [
+  { versione: '2.0.8', data: '2026-12-07', voci: [
+    'Taratura da un esito reale anche senza il dettaglio per sezione: nel Report, «Conosci solo il totale?» accetta il punteggio comunicato dalla Regione o dal Ministero (per esempio 58 su 100). Le sezioni calcolate dai moduli restano quelle stimate, la differenza va sulle sezioni di giudizio e il caso entra nella taratura delle valutazioni successive dello stesso bando.',
+    'Difetti di fondo pesati davvero: una storia trasposta da un altro territorio senza riscriverla, una versione precedente non aggiornata o un testo che contraddice i moduli portano scrittura, coerenza e legame con il territorio nella fascia bassa. I luoghi presenti solo come location di ripresa non contano come «elemento centrale» del racconto.',
+    'Metro dagli esiti reali anche senza graduatoria per sezioni: per Lazio Next Generation 2026 e Piemonte Film TV Fund 2026 i commissari simulati usano gli esiti noti (Piemonte 2026: progetti tra 44 e 76 punti, finanziati fino a 61 nella prima sessione).',
+    'Catalogo: graduatoria della seconda sessione 2026 del Piemonte Film TV Fund (D.D. n. 692 del 23/11/2026).',
+  ] },
   { versione: '2.0.7', data: '2026-11-27', voci: [
     'Moduli PDF compilati letti per intero: i valori scritti nei riquadri e le caselle spuntate (domanda, piano di lavorazione, piano finanziario) entrano nel testo del documento. Prima un modulo compilato al computer poteva sembrare in bianco.',
     'Valutazione più fedele ai documenti: un collegamento tra società si segnala solo se una visura o una dichiarazione lo prova (codice destinatario, carta intestata e metadati dei file non sono prove); la firma mancante si segnala solo dove il bando la chiede (il piano di lavorazione non si firma); le firme inserite come immagini non vengono più scambiate per assenti.',
