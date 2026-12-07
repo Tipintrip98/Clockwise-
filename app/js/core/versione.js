@@ -2,7 +2,7 @@
 export const APP = {
   nome: 'Clockwise',
   sottotitolo: 'Bandi Cinema',
-  versione: '2.0.8',
+  versione: '2.0.9',
   rilascio: '2026-12-07',
   autore: 'Davide Tipaldi',
   ruoloAutore: 'Ideazione, direzione del progetto e sviluppo',
@@ -12,6 +12,11 @@ export const APP = {
 };
 
 export const NOVITA = [
+  { versione: '2.0.9', data: '2026-12-07', voci: [
+    'Corretto: un modulo di domanda o una lettera che riportano gli estremi della carta d’identità del firmatario venivano scambiati per un documento d’identità e il loro testo veniva scartato. Ora il documento d’identità si riconosce dalla forma (breve, con tipo di documento, nome e nascita). Se nella pagina Documenti un modulo risulta senza testo, ricaricalo.',
+    'Corretto: le lettere e i moduli scansionati con immagini non venivano proposti per la lettura con Claude, perché la nota sulle immagini contava come testo.',
+    'Verifica: la certificazione o il protocollo ambientale risultano bloccanti solo dove il bando li chiede alla domanda; dove vanno firmati prima delle riprese o presentati a rendiconto (per esempio Piemonte Film TV Fund) sono un impegno da rispettare.',
+  ] },
   { versione: '2.0.8', data: '2026-12-07', voci: [
     'Taratura da un esito reale anche senza il dettaglio per sezione: nel Report, «Conosci solo il totale?» accetta il punteggio comunicato dalla Regione o dal Ministero (per esempio 58 su 100). Le sezioni calcolate dai moduli restano quelle stimate, la differenza va sulle sezioni di giudizio e il caso entra nella taratura delle valutazioni successive dello stesso bando.',
     'Difetti di fondo pesati davvero: una storia trasposta da un altro territorio senza riscriverla, una versione precedente non aggiornata o un testo che contraddice i moduli portano scrittura, coerenza e legame con il territorio nella fascia bassa. I luoghi presenti solo come location di ripresa non contano come «elemento centrale» del racconto.',
