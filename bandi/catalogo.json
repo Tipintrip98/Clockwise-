@@ -19842,12 +19842,12 @@
   },
   {
    "id": "piemonte-film-tv-fund-2026",
-   "revisione": "2026-11-14",
-   "sha256": "174e4d1cb2359e8166677345b1ca69ccefc258eb6cdba0b25f508067526ff05c",
+   "revisione": "2026-12-07",
+   "sha256": "42501cd98f69cbc1cd2b487af64a861d4633782acab100a45ff463ba09bf8e46",
    "bando": {
     "id": "piemonte-film-tv-fund-2026",
     "fondoId": "piemonte",
-    "revisione": "2026-11-14",
+    "revisione": "2026-12-07",
     "nome": "Piemonte — Piemonte Film TV Fund 2026 (PR FESR 2021-2027, «Aiuti a imprese cinematografiche e audiovisive»)",
     "nomeBreve": "Piemonte · Film TV Fund 2026",
     "ente": "Regione Piemonte — Direzione Cultura, Turismo, Sport e Commercio, Settore Promozione delle Attività Culturali (Responsabile di Gestione); controlli di I livello del Settore Promozione dei beni librari e archivistici, editoria ed istituti culturali. Misura del Programma Regionale FESR Piemonte 2021-2027 gestita dalla Regione.",
@@ -19857,6 +19857,12 @@
     "fonte": "Bando «Aiuti a imprese cinematografiche e audiovisive» – Piemonte Film Tv Fund anno 2026 (PR FESR Piemonte 2021/2027, Priorità I, Obiettivo specifico 1.3, Azione I.1iii.1), approvato con D.D. n. 145/A2003D/2026 del 14/04/2026 (B.U.R. n. 15 del 16/04/2026) in attuazione della scheda di misura 2026-2027 approvata con D.G.R. n. 5-2390 del 30/03/2026; dotazione della seconda sessione integrata con D.D. n. 417/A2003D/2026 del 02/09/2026.",
     "stato": "chiuso",
     "tipoValutazione": "punteggio",
+    "prassi": [
+     {
+      "testo": "Graduatorie 2026 (D.D. 359 del 28/07/2026, prima sessione; D.D. 692 del 23/11/2026, seconda): i progetti valutati stanno tra 44 e 76 punti su 100 e quasi tutti superano la soglia di 50 (24 e 32 progetti in graduatoria). Decide la dotazione, non la soglia: nella prima sessione, con 4 milioni, sono stati finanziati 13 progetti fino a 61 punti (l'ultimo in parte); nella seconda, con 3,92 milioni, si arriva intorno a 63. I lungometraggi di finzione finanziati nella prima sessione avevano tra 61 e 75; nella seconda i lungometraggi di finzione vanno da 47 a 69, metà sopra 60. Un progetto professionale e completo, con spesa e giornate soprattutto in Piemonte, sta tra 60 e 68; oltre 70 solo i migliori della sessione.",
+      "sezioni": []
+     }
+    ],
     "descrizione": "Contributo a fondo perduto della Regione Piemonte (fondi FESR) per micro, piccole e medie imprese di produzione indipendenti che realizzano in Piemonte lungometraggi, film TV e serie di finzione o di animazione; documentari e cortometraggi sono esclusi. Il contributo, da 50.000 euro fino a 150.000, 300.000 o 400.000 euro secondo la tipologia, è una percentuale delle sole spese sostenute in Piemonte (70% del personale dipendente dei CCNL di settore, 40% delle altre voci). Due sessioni l’anno su piattaforma FINDOM: un Comitato di Valutazione assegna fino a 100 punti (più 2 di premialità) e servono almeno 50 punti; i contributi vanno dal punteggio più alto fino a esaurimento dei fondi.",
     "paginaUfficiale": "https://www.regione.piemonte.it/web/temi/fondi-progetti-europei/fondo-europeo-sviluppo-regionale-fesr/programma-regionale-fesr-2021-2027/piemonte-film-tv-fund",
     "fontiUrl": [
@@ -22244,6 +22250,13 @@
     "esitiPubblici": [
      {
       "anno": 2026,
+      "titolo": "D.D. n. 692 del 23/11/2026 – graduatoria della seconda sessione 2026 (36 progetti, punteggi totali da 73 a 44; 32 sopra la soglia di 50; programma di assegnazione dei contributi rinviato a un atto successivo)",
+      "url": "https://bandi.regione.piemonte.it/system/files/D.D.%2023%20novembre%202026%2C%20n.%20692.pdf",
+      "contienePunteggi": true,
+      "perSezione": false
+     },
+     {
+      "anno": 2026,
       "titolo": "D.D. n. 359 del 28/07/2026 – graduatoria e assegnazione dei contributi, prima sessione 2026 (24 progetti, punteggi totali da 76 a 53; finanziati i primi 13, fino a 61 punti)",
       "url": "https://bandi.regione.piemonte.it/system/files/dd%20359%20sul%20Bollettino.pdf",
       "contienePunteggi": true,
@@ -22339,7 +22352,7 @@
       "Score card (Allegato 4): nel terzo indice «DEBITI FINANZIARI NETTI /» il denominatore non è leggibile nel PDF. Inoltre l’allegato chiede almeno 5/17 per una «positiva valutazione», mentre il criterio 9 dà 0 punti da 0 a 5: non è chiaro se un totale sotto 5 comporti l’esclusione.",
       "L’Allegato 5 (tabella dei costi standard orari del personale) nel PDF è un’immagine e non è stato trascritto: serve per calcolare la quota al 70%.",
       "Durata minima di 24 minuti per le opere di animazione seriali: il bando non precisa se si riferisce al singolo episodio o alla durata complessiva. Per la finzione non è indicata alcuna durata minima.",
-      "Seconda sessione 2026 (chiusa il 02/10/2026): al 14/11/2026 l’esito non risulta pubblicato. Negli anni precedenti l’esito della seconda sessione è uscito tra il 3 e il 7 dicembre.",
+      "Seconda sessione 2026 (chiusa il 02/10/2026): graduatoria approvata con D.D. n. 692 del 23/11/2026 (36 progetti, da 73 a 44 punti); il programma di assegnazione dei contributi e i dinieghi sono rinviati a un atto successivo.",
       "Edizione 2027: non ancora pubblicata. I massimali per il 2027 sono quelli della scheda di misura 2026-2027 (D.G.R. n. 5-2390); la cifra di 5 milioni per il 2027 viene dalla presentazione ufficiale e dal comunicato della Regione, mentre la D.G.R. indica solo i 12 milioni complessivi. Griglia, percentuali e finestre del 2027 vanno ricontrollate quando uscirà il bando.",
       "Gli esiti 2023 e della prima sessione 2024 non sono stati aperti; degli altri esiti pubblici è stato verificato che riportano il punteggio totale per progetto, non per criterio.",
       "I tre fondi di Film Commission Torino Piemonte (Doc Film Fund, Short Film Fund, Development Fund) sono atti distinti con una propria griglia (soglia 55 su 112), non trascritta: documentari e cortometraggi non si possono simulare con questa scheda.",
