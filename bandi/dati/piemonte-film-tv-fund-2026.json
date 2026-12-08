@@ -1082,7 +1082,7 @@
               "nome": "Analisi dei bilanci mediante score card",
               "max": 4,
               "tipo": "qualitativo",
-              "famiglia": "piano_finanziario",
+              "famiglia": "bilancio",
               "descrizione": "Analisi dei bilanci mediante score card (Allegato 4 del bando), sugli ultimi due esercizi approvati.",
               "calcolo": "Punteggio totale della score card (da 0 a 17): 0-5 punti = 0; 6-9 punti = 1; 10-12 punti = 2; 13-14 punti = 3; 15-17 punti = 4.",
               "documenti": [
@@ -1141,7 +1141,7 @@
               "nome": "Capacità economico-finanziaria del beneficiario",
               "max": 4,
               "tipo": "discreto",
-              "famiglia": "piano_finanziario",
+              "famiglia": "bilancio",
               "descrizione": "Capacità economico-finanziaria del beneficiario in termini di disponibilità di risorse necessarie a coprire i costi di gestione degli investimenti previsti.",
               "principio": "Giudizio del Comitato di Valutazione sulla scala del bando: inadeguata = 0; sufficiente = 1; discreta = 2; buona = 3; ottima = 4.",
               "valori": [
@@ -1978,7 +1978,7 @@
               "nome": "Analisi dei bilanci mediante score card",
               "max": 4,
               "tipo": "qualitativo",
-              "famiglia": "piano_finanziario",
+              "famiglia": "bilancio",
               "descrizione": "Analisi dei bilanci mediante score card (Allegato 4 del bando), sugli ultimi due esercizi approvati.",
               "calcolo": "Punteggio totale della score card (da 0 a 17): 0-5 punti = 0; 6-9 punti = 1; 10-12 punti = 2; 13-14 punti = 3; 15-17 punti = 4.",
               "documenti": [
@@ -2037,7 +2037,7 @@
               "nome": "Capacità economico-finanziaria del beneficiario",
               "max": 4,
               "tipo": "discreto",
-              "famiglia": "piano_finanziario",
+              "famiglia": "bilancio",
               "descrizione": "Capacità economico-finanziaria del beneficiario in termini di disponibilità di risorse necessarie a coprire i costi di gestione degli investimenti previsti.",
               "principio": "Giudizio del Comitato di Valutazione sulla scala del bando: inadeguata = 0; sufficiente = 1; discreta = 2; buona = 3; ottima = 4.",
               "valori": [

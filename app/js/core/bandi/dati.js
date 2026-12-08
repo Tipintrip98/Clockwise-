@@ -20855,7 +20855,7 @@ export const BANDI_DATI = [
         "nome": "Analisi dei bilanci mediante score card",
         "max": 4,
         "tipo": "qualitativo",
-        "famiglia": "piano_finanziario",
+        "famiglia": "bilancio",
         "descrizione": "Analisi dei bilanci mediante score card (Allegato 4 del bando), sugli ultimi due esercizi approvati.",
         "principio": "Score card dell’Allegato 4: per ciascuno dei cinque indici di bilancio (redditività dei ricavi, copertura degli interessi, indebitamento e altri) si calcola la media ponderata degli ultimi due esercizi approvati (peso 0,4 al penultimo e 0,6 all’ultimo) e si assegnano da 0 a 3 punti; si aggiunge 1 punto per ciascuno dei parametri DSO e DPO, per un totale da 0 a 17. I bilanci vanno caricati tra i documenti «Altro». Regola di calcolo scritta nel bando: Punteggio totale della score card (da 0 a 17): 0-5 punti = 0; 6-9 punti = 1; 10-12 punti = 2; 13-14 punti = 3; 15-17 punti = 4.",
         "documenti": [
@@ -20913,7 +20913,7 @@ export const BANDI_DATI = [
         "nome": "Capacità economico-finanziaria del beneficiario",
         "max": 4,
         "tipo": "discreto",
-        "famiglia": "piano_finanziario",
+        "famiglia": "bilancio",
         "descrizione": "Capacità economico-finanziaria del beneficiario in termini di disponibilità di risorse necessarie a coprire i costi di gestione degli investimenti previsti.",
         "principio": "Giudizio del Comitato di Valutazione sulla scala del bando: inadeguata = 0; sufficiente = 1; discreta = 2; buona = 3; ottima = 4.",
         "valori": [
@@ -21747,7 +21747,7 @@ export const BANDI_DATI = [
         "nome": "Analisi dei bilanci mediante score card",
         "max": 4,
         "tipo": "qualitativo",
-        "famiglia": "piano_finanziario",
+        "famiglia": "bilancio",
         "descrizione": "Analisi dei bilanci mediante score card (Allegato 4 del bando), sugli ultimi due esercizi approvati.",
         "principio": "Score card dell’Allegato 4: per ciascuno dei cinque indici di bilancio (redditività dei ricavi, copertura degli interessi, indebitamento e altri) si calcola la media ponderata degli ultimi due esercizi approvati (peso 0,4 al penultimo e 0,6 all’ultimo) e si assegnano da 0 a 3 punti; si aggiunge 1 punto per ciascuno dei parametri DSO e DPO, per un totale da 0 a 17. I bilanci vanno caricati tra i documenti «Altro». Regola di calcolo scritta nel bando: Punteggio totale della score card (da 0 a 17): 0-5 punti = 0; 6-9 punti = 1; 10-12 punti = 2; 13-14 punti = 3; 15-17 punti = 4.",
         "documenti": [
@@ -21805,7 +21805,7 @@ export const BANDI_DATI = [
         "nome": "Capacità economico-finanziaria del beneficiario",
         "max": 4,
         "tipo": "discreto",
-        "famiglia": "piano_finanziario",
+        "famiglia": "bilancio",
         "descrizione": "Capacità economico-finanziaria del beneficiario in termini di disponibilità di risorse necessarie a coprire i costi di gestione degli investimenti previsti.",
         "principio": "Giudizio del Comitato di Valutazione sulla scala del bando: inadeguata = 0; sufficiente = 1; discreta = 2; buona = 3; ottima = 4.",
         "valori": [

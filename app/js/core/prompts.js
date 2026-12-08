@@ -128,12 +128,13 @@ const GUIDE = {
   testo: 'Leggi per intero il testo dell’opera prima di assegnare i punteggi. Giudica ciò che è scritto sulla pagina, non le intenzioni dichiarate nelle note di regia. Controlla che luoghi, nomi, dialetto e riferimenti culturali del testo siano quelli dell’ambientazione dichiarata: i luoghi indicati nel piano di lavorazione ma non nominati nel racconto sono location di ripresa, non beni raccontati.',
   persone: 'Per i criteri sulle persone verifica, figura per figura: è indicata nei moduli di domanda? Che cosa dice il curriculum o il profilo riportato? C’è un contratto, deal memo o lettera di intento sottoscritto? Nella lettura attesa valuta il livello professionale di società, componente artistica e troupe così come emergono da moduli e allegati; nella lettura rigorosa conta solo le figure con un accordo sottoscritto. Ogni accordo o curriculum mancante va tra le criticità, con l’intervento per rimediare.',
   finanza: 'Ricostruisci il piano finanziario fonte per fonte. Lettura attesa: sono coperte le fonti dichiarate nel piano per le quali nel dossier c’è un documento proveniente dalla controparte (contratto, deal memo, lettera di impegno, atto di concessione, referenza bancaria), rapportate al costo di produzione al netto del contributo richiesto; un contratto di distribuzione firmato è riconosciuto come tale. Lettura rigorosa: solo documenti firmati da tutte le parti, con importi determinati e controparte la cui qualifica è provata nel dossier; risorse proprie solo con referenze bancarie, contributi pubblici solo se già concessi. Segnala tra le criticità ogni fonte che regge alla prima lettura ma non alla seconda.',
+  bilancio: 'Per i criteri sui bilanci e sulla capacità economico-finanziaria dell’impresa usa i dati di bilancio degli ultimi esercizi (di solito nel modulo di domanda) e le regole o la score card del bando: patrimonio netto, debiti, margini, liquidità. Non confondere questi criteri con la copertura del piano finanziario del film.',
   ricadute: 'Per i criteri sulle ricadute verifica che i numeri dichiarati (giorni, spesa, professionisti del territorio) siano coerenti tra moduli, piano di lavorazione e budget: la Commissione premia impegni credibili e verificabili a consuntivo.',
 };
 const GUIDA_PER_FAMIGLIA = {
   scrittura: 'testo', visione: 'testo', territorio_contenuto: 'testo',
   societa: 'persone', artistica: 'persone', tecnica: 'persone', formazione: 'persone',
-  piano_finanziario: 'finanza', distribuzione: 'finanza', internazionale: 'finanza',
+  piano_finanziario: 'finanza', bilancio: 'bilancio', distribuzione: 'finanza', internazionale: 'finanza',
   ricaduta_lavoro: 'ricadute', ricaduta_spesa: 'ricadute', sostenibilita: 'ricadute',
 };
 const GUIDA_STORICA = { A: 'testo', B: 'persone', D: 'finanza' };

@@ -6,7 +6,7 @@ export const TIPI = [
   { id: 'modulo2', nome: 'Modulo II — Scheda di produzione', sezioni: ['A', 'B', 'V'], famiglie: ['scrittura', 'visione', 'territorio_contenuto', 'societa', 'artistica', 'tecnica'] },
   { id: 'modulo3', nome: 'Modulo III — Dati di produzione', sezioni: ['B', 'D', 'V'], famiglie: ['artistica', 'tecnica', 'ricaduta_lavoro', 'ricaduta_spesa', 'piano_finanziario', 'distribuzione', 'internazionale'] },
   { id: 'sceneggiatura', nome: 'Sceneggiatura o trattamento', sezioni: ['A'], famiglie: ['scrittura', 'visione', 'territorio_contenuto'] },
-  { id: 'cv_societa', nome: 'CV della società proponente', sezioni: ['B'], famiglie: ['societa'] },
+  { id: 'cv_societa', nome: 'CV della società proponente', sezioni: ['B'], famiglie: ['societa', 'bilancio'] },
   { id: 'cv_regista', nome: 'CV regista', sezioni: ['B'], famiglie: ['artistica'] },
   { id: 'cv_autori', nome: 'CV sceneggiatore / autore / consulente', sezioni: ['B'], famiglie: ['artistica'] },
   { id: 'cv_artistico', nome: 'CV componente artistica (fotografia, musiche, interpreti)', sezioni: ['B'], famiglie: ['artistica'] },
@@ -15,7 +15,7 @@ export const TIPI = [
   { id: 'coproduzione', nome: 'Coproduzione: CV, deal memo, contratti', sezioni: ['D'], famiglie: ['piano_finanziario', 'internazionale'] },
   { id: 'distribuzione', nome: 'Distribuzione: deal memo, contratti', sezioni: ['D'], famiglie: ['piano_finanziario', 'distribuzione', 'internazionale'] },
   { id: 'finanziamenti', nome: 'Altri finanziamenti pubblici (decreti, delibere)', sezioni: ['D'], famiglie: ['piano_finanziario'] },
-  { id: 'referenze_bancarie', nome: 'Referenze bancarie', sezioni: ['D'], famiglie: ['piano_finanziario'] },
+  { id: 'referenze_bancarie', nome: 'Referenze bancarie', sezioni: ['D'], famiglie: ['piano_finanziario', 'bilancio'] },
   { id: 'finanziatori_esterni', nome: 'Finanziatori esterni (tax credit esterno, product placement)', sezioni: ['D'], famiglie: ['piano_finanziario'] },
   { id: 'produttore_esecutivo', nome: 'Produttore esecutivo: CV, accordi', sezioni: ['B', 'D'], famiglie: ['societa', 'piano_finanziario'] },
   { id: 'green_film', nome: 'Certificazione Green Film', sezioni: ['V'], famiglie: ['sostenibilita'] },
@@ -334,7 +334,7 @@ export const famiglieSezione = (sezione) => [...new Set((sezione?.criteri || [])
 // vale per qualunque bando. Con una stringa ('V' = verifica formale, oppure la lettera di una sezione) vale l'elenco fisso.
 // Famiglie di criteri per cui la domanda serve anche ai commissari: nei bandi a modulo unico (FINDOM, piattaforme
 // regionali) la domanda contiene bilanci, spese sul territorio, personale e struttura dell'impresa.
-export const FAMIGLIE_DOMANDA = ['societa', 'piano_finanziario', 'ricaduta_spesa', 'ricaduta_lavoro'];
+export const FAMIGLIE_DOMANDA = ['societa', 'bilancio', 'piano_finanziario', 'ricaduta_spesa', 'ricaduta_lavoro'];
 
 /** I documenti che servono a una sezione. opzioni.domanda: la domanda (modulo1) va anche ai criteri di FAMIGLIE_DOMANDA. */
 export function documentiPerSezione(documenti, sezione, opzioni = {}) {

@@ -13,6 +13,7 @@ export const FAMIGLIE = {
   ricaduta_lavoro: 'occupazione di professionisti del territorio',
   ricaduta_spesa: 'spesa e giorni di lavorazione sul territorio',
   piano_finanziario: 'copertura e solidità del piano finanziario',
+  bilancio: 'bilanci e solidità economico-finanziaria dell’impresa proponente',
   distribuzione: 'piano e accordi di distribuzione, mercato',
   internazionale: 'coproduzioni e circolazione all’estero',
   sostenibilita: 'sostenibilità ambientale, parità, inclusione',

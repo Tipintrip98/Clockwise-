@@ -22,7 +22,7 @@ export const NOMI_FAMIGLIA = {
   scrittura: 'Scrittura', visione: 'Regia e visione', territorio_contenuto: 'Territorio nel racconto',
   societa: 'Società di produzione', artistica: 'Regista, autori e cast', tecnica: 'Troupe',
   ricaduta_lavoro: 'Professionisti del territorio', ricaduta_spesa: 'Spesa e giorni sul territorio',
-  piano_finanziario: 'Piano finanziario', distribuzione: 'Distribuzione', internazionale: 'Estero',
+  piano_finanziario: 'Piano finanziario', bilancio: 'Bilanci dell’impresa', distribuzione: 'Distribuzione', internazionale: 'Estero',
   sostenibilita: 'Sostenibilità e parità', formazione: 'Giovani e opere prime', altro: 'Altri criteri',
 };
 
@@ -31,7 +31,7 @@ export const AREE = [
   { id: 'progetto', nome: 'Progetto artistico', famiglie: ['scrittura', 'visione', 'territorio_contenuto'] },
   { id: 'squadra', nome: 'Società e squadra', famiglie: ['societa', 'artistica', 'tecnica', 'formazione'] },
   { id: 'ricadute', nome: 'Ricadute sul territorio', famiglie: ['ricaduta_lavoro', 'ricaduta_spesa'] },
-  { id: 'mercato', nome: 'Finanza e mercato', famiglie: ['piano_finanziario', 'distribuzione', 'internazionale'] },
+  { id: 'mercato', nome: 'Finanza e mercato', famiglie: ['piano_finanziario', 'bilancio', 'distribuzione', 'internazionale'] },
   { id: 'altro', nome: 'Altri criteri', famiglie: ['sostenibilita', 'altro'] },
 ];
 
