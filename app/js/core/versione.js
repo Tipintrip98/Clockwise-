@@ -2,8 +2,8 @@
 export const APP = {
   nome: 'Clockwise',
   sottotitolo: 'Bandi Cinema',
-  versione: '2.0.9',
-  rilascio: '2026-12-07',
+  versione: '2.0.10',
+  rilascio: '2026-12-08',
   autore: 'Davide Tipaldi',
   ruoloAutore: 'Ideazione, direzione del progetto e sviluppo',
   sito: 'https://www.davidetipaldi.it',
@@ -12,6 +12,9 @@ export const APP = {
 };
 
 export const NOVITA = [
+  { versione: '2.0.10', data: '2026-12-08', voci: [
+    'La domanda arriva anche ai commissari: nei bandi in cui il modulo di domanda contiene bilanci, spese sul territorio, personale e struttura dell’impresa (per esempio Piemonte Film TV Fund, Lazio), quei dati entrano nei criteri su società, capacità finanziaria e ricadute. Prima la domanda serviva solo alla verifica formale e criteri come la score card dei bilanci restavano senza dati. In Sicilia non cambia nulla: lì il Modulo I è la sola istanza.',
+  ] },
   { versione: '2.0.9', data: '2026-12-07', voci: [
     'Corretto: un modulo di domanda o una lettera che riportano gli estremi della carta d’identità del firmatario venivano scambiati per un documento d’identità e il loro testo veniva scartato. Ora il documento d’identità si riconosce dalla forma (breve, con tipo di documento, nome e nascita). Se nella pagina Documenti un modulo risulta senza testo, ricaricalo.',
     'Corretto: le lettere e i moduli scansionati con immagini non venivano proposti per la lettura con Claude, perché la nota sulle immagini contava come testo.',
