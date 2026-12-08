@@ -318,6 +318,8 @@ const GRIGLIA_B = {
 
 export const BANDO_SICILIA = {
   id: 'sicilia-2025-2027',
+  // il Modulo I è la sola istanza: i dati del punteggio sono nel Modulo III, quindi la domanda va solo alla verifica
+  domandaSoloVerifica: true,
   nome: 'Sicilia — Produzioni cinematografiche e audiovisive 2025-2027',
   nomeBreve: 'Sicilia 2025-2027',
   ente: 'Regione Siciliana — Assessorato Turismo, Sport e Spettacolo · Sicilia Film Commission',

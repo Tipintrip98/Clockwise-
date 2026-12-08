@@ -332,11 +332,17 @@ export const famiglieSezione = (sezione) => [...new Set((sezione?.criteri || [])
 // Documenti che una sezione di valutazione deve leggere, nell'ordine dei tipi.
 // «sezione» è la sezione della griglia (oggetto): i documenti si scelgono dalle famiglie dei suoi criteri, così la regola
 // vale per qualunque bando. Con una stringa ('V' = verifica formale, oppure la lettera di una sezione) vale l'elenco fisso.
-export function documentiPerSezione(documenti, sezione) {
+// Famiglie di criteri per cui la domanda serve anche ai commissari: nei bandi a modulo unico (FINDOM, piattaforme
+// regionali) la domanda contiene bilanci, spese sul territorio, personale e struttura dell'impresa.
+export const FAMIGLIE_DOMANDA = ['societa', 'piano_finanziario', 'ricaduta_spesa', 'ricaduta_lavoro'];
+
+/** I documenti che servono a una sezione. opzioni.domanda: la domanda (modulo1) va anche ai criteri di FAMIGLIE_DOMANDA. */
+export function documentiPerSezione(documenti, sezione, opzioni = {}) {
   const ordine = TIPI.map((t) => t.id);
   const famiglie = typeof sezione === 'object' ? famiglieSezione(sezione) : [];
   const id = typeof sezione === 'object' ? sezione?.id : sezione;
-  const serve = (tipo) => (famiglie.length ? tipo.famiglie.some((f) => famiglie.includes(f)) : tipo.sezioni.includes(id));
+  const famiglieTipo = (tipo) => (opzioni.domanda && tipo.id === 'modulo1' ? [...tipo.famiglie, ...FAMIGLIE_DOMANDA] : tipo.famiglie);
+  const serve = (tipo) => (famiglie.length ? famiglieTipo(tipo).some((f) => famiglie.includes(f)) : tipo.sezioni.includes(id));
   return documenti
     .filter((d) => d.testo && serve(tipoPerId(d.tipo)))
     .sort((a, b) => ordine.indexOf(a.tipo) - ordine.indexOf(b.tipo));

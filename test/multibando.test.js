@@ -287,3 +287,15 @@ test('coproduzione estera al 20%: quota dal piano o dichiarata, controlli e rego
   assert.ok(sotto.attesa[1] < sopra.attesa[0], 'sotto il 20% il massimo atteso è sotto il minimo atteso della coproduzione piena');
   assert.deepEqual(sotto.attesa, [0.5, 0.7]);
 });
+
+test('la domanda arriva ai commissari dove contiene dati di punteggio, non in Sicilia', async () => {
+  const { BANDI_PREDEFINITI } = await import('../app/js/core/bandi/indice.js');
+  const documenti = TIPI.map((t) => ({ nome: t.id, tipo: t.id, testo: 'x' }));
+  const piemonte = BANDI_PREDEFINITI.find((b) => b.id === 'piemonte-film-tv-fund-2026');
+  const sez9 = piemonte.griglie.finzione.sezioni.find((s) => s.id === '9');
+  assert.ok(documentiPerSezione(documenti, sez9, { domanda: !piemonte.domandaSoloVerifica }).some((d) => d.tipo === 'modulo1'));
+  assert.ok(!documentiPerSezione(documenti, sez9).some((d) => d.tipo === 'modulo1'), 'senza opzione resta com’era');
+  assert.equal(BANDO_SICILIA.domandaSoloVerifica, true);
+  const d = BANDO_SICILIA.griglie.A.sezioni.find((s) => s.id === 'D');
+  assert.ok(!documentiPerSezione(documenti, d, { domanda: !BANDO_SICILIA.domandaSoloVerifica }).some((x) => x.tipo === 'modulo1'));
+});
